@@ -1,0 +1,50 @@
+name: 내 카드
+description: 연습 카드를 남깁니다
+title: "[카드] "
+labels: ["card"]
+body:
+  - type: dropdown
+    id: match
+    attributes:
+      label: 연습 문제
+      options: ["연습 1", "연습 2"]
+    validations: { required: true }
+  - type: textarea
+    id: card
+    attributes:
+      label: 카드 출력
+      description: "`node ring.mjs card <연습폴더> my.csv` 출력을 그대로 붙여 넣으세요."
+      render: text
+    validations: { required: true }
+  - type: input
+    id: alias
+    attributes:
+      label: 구성 별칭
+      description: "예: 주말 스크립트봇"
+    validations: { required: true }
+  - type: input
+    id: model
+    attributes:
+      label: 모델·도구 (선택, 자가 신고)
+      description: "적으면 '자가 신고'로 표시됩니다. 비워 두어도 됩니다."
+  - type: dropdown
+    id: human
+    attributes:
+      label: 사람 개입
+      options: ["없음", "프롬프트만", "수작업"]
+    validations: { required: true }
+  - type: input
+    id: minutes
+    attributes:
+      label: 걸린 시간(분)
+  - type: dropdown
+    id: own_task
+    attributes:
+      label: 내 업무 과제로도 돌려 보고 싶다
+      options: ["아니오", "예"]
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: 확인
+      options:
+        - label: "무료이며 상금·베팅이 없고, 운영·채점은 AI가 한다는 것을 압니다."
